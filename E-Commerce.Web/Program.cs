@@ -34,7 +34,7 @@ namespace E_Commerce.Web
             builder.Services.AddScoped<IServiceManager, ServiceManager>();
 
             // ? AutoMapper (recommended way)
-            builder.Services.AddAutoMapper(config => config.AddProfile(new ProductProfile()));
+            builder.Services.AddAutoMapper(config => config.AddProfile(new ProductProfile()),typeof(Service.AssemblyReference).Assembly);
             #endregion
 
             var app = builder.Build();

@@ -46,5 +46,5 @@ namespace Presentation.Controllers
             return Ok(Types);
         }
 
-    }
+    } 
 }

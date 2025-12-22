@@ -16,7 +16,7 @@ namespace Service.MappingProfiles
             CreateMap<Product,ProductDto>()
                 .ForMember(Dist=>Dist.BrandName,opt=>opt.MapFrom(src=>src.ProductBrand.Name))
                 .ForMember(Dist=>Dist.TypeName,opt=>opt.MapFrom(src=>src.ProductType.Name))
-                .ForMember(Dist => Dist.PictureUrl, opt => opt.MapFrom(src => $"https://localhost:7030/{src.PictureUrl}"));
+                .ForMember(Dist => Dist.PictureUrl, opt => opt.MapFrom<PictureUrlResolve>());
 
             CreateMap<ProductBrand, BrandDto>();
             CreateMap<ProductType, TypeDto>();
